@@ -1,4 +1,3 @@
-#Configuration
 ###Default Configuration File
 ```LookML
 #Uses a botID of CLEVERBOT for cleverbot
