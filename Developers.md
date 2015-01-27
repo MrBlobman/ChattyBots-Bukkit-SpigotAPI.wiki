@@ -11,3 +11,16 @@ More info on the event can be found on the [Javadocs](http://mrblobman.github.io
 		}
 	}
 ```
+
+###Asking the bots questions
+First obtain a List of `BotEntry`'s using 
+```Java
+ChattyBots.getInstance().getRegisteredBots()
+```
+Each `BotEntry` has an associated trigger word (String) and a bot (Bot) that you can get with `getTrigger()` and `getBot()` respectively. Once you have the `Bot` you can easily ask it questions using
+```Java
+String answer = bot.ask("My question", somePlayerObject);
+```
+I would recommend running the above asynchronously as it is a web request and inevitably takes some time. But have no fear because chat is also asynchronous! 
+
+The plugin itself will already broadcast the bots response to all online players but this can be canceled and handled yourself with the `BotAskedQuestionEvent`.
